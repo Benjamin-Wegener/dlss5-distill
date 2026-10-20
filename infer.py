@@ -32,7 +32,7 @@ def main():
         model.load_state_dict(sd)
         print(f"✅ Loaded weights from {args.weights}")
     else:
-        print(f"⚠️ Weights file {args.weights} not found, running with initial weights")
+        sys.exit(f"❌ Weights file {args.weights} not found (running with random weights would produce noise)")
 
     model.eval()
 
