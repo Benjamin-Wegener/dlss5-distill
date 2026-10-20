@@ -52,7 +52,14 @@ It leverages **Structural Re-Parameterization (RepVGG multi-branch training fuse
 ```bash
 git clone https://github.com/Benjamin-Wegener/dlss5-distill.git
 cd dlss5-distill
-pip install torch torchvision pillow numpy
+pip install -r requirements.txt
+```
+
+### Command line
+
+```bash
+python infer.py --input input_540p.png --output output_1080p.png
+# options: --weights PATH  --device auto|mps|cuda|cpu
 ```
 
 ### Inference Example
