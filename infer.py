@@ -42,13 +42,18 @@ def main():
 
     inp = (torch.from_numpy(np.array(img)).permute(2, 0, 1).unsqueeze(0).float() / 255.0).to(dev)
 
-    with torch.no_grad():
-        t0 = time.time()
-        sr = model(inp)
+    def sync():
         if dev.type == "mps":
             torch.mps.synchronize()
         elif dev.type == "cuda":
             torch.cuda.synchronize()
+
+    with torch.no_grad():
+        model(inp)  # warm-up: first call includes kernel compilation and would skew the timing
+        sync()
+        t0 = time.time()
+        sr = model(inp)
+        sync()
         dt_ms = (time.time() - t0) * 1000
 
     out_np = (sr[0].permute(1, 2, 0).cpu().numpy() * 255.0).clip(0, 255).astype(np.uint8)
